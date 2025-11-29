@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image & Video Gallery</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: url("sanrio-characters-in-the-pink-sky-4cap3ma52cfah591.jpg") no-repeat center/cover fixed;
+      color: #333; min-height: 100vh;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0;
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.25);
+      z-index: 0;
+    }
+    .page { position: relative; z-index: 1; }
+    h1 {
+      text-align: center; margin: 100px 20px 40px;
+      font-size: 2.5rem; color: #444;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.25);
+    }
+    nav.navbar {
+      position: fixed; top: 0; left: 0; width: 100%;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      padding: 12px 20px; display: flex;
+      justify-content: space-between; align-items: center;
+      z-index: 1000;
+    }
+    nav h2 { font-size: 1.4rem; color: #444; }
+    .menu-toggle {
+      font-size: 2rem; background: none; border: none;
+      cursor: pointer; display: none;
+    }
+    .menu { display: flex; gap: 20px; }
+    .menu a {
+      text-decoration: none; color: #333; font-weight: bold;
+      padding: 6px 12px; border-radius: 6px;
+      transition: 0.3s;
+    }
+    .menu a:hover { background: #0077cc; color: #fff; }
+    @media (max-width: 768px) {
+      .menu {
+        position: absolute; top: 60px; right: 20px;
+        background: #fff; border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        flex-direction: column; overflow: hidden;
+        max-height: 0; opacity: 0;
+        transition: 0.4s ease;
+        width: 200px;
+      }
+      .menu.show { max-height: 300px; opacity: 1; }
+      .menu a { width: 100%; padding: 12px 20px; border-bottom: 1px solid #eee; }
+      .menu a:last-child { border: none; }
+      .menu-toggle { display: block; }
+    }
+    .gallery {
+      display: grid; gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin: 20px 40px 60px;
+    }
+    .gallery-card {
+      background: #fff; border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      overflow: hidden; cursor: pointer;
+      transition: 0.25s;
+    }
+    .gallery-card:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,0.2); }
+    .gallery-card img, .gallery-card video {
+      width: 100%; height: 220px; object-fit: cover; display: block;
+    }
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.9); z-index: 2000;
+      justify-content: center; align-items: center; flex-direction: column;
+    }
+    .lightbox img, .lightbox video {
+      max-width: 90%; max-height: 75%;
+      border-radius: 12px; margin-bottom: 20px;
+    }
+    .lightbox button {
+      position: absolute; background: none; border: none; color: #fff;
+      cursor: pointer; font-size: 2rem;
+    }
+    .lightbox .close { top: 20px; right: 30px; font-size: 2.5rem; }
+    .lightbox .prev { left: 30px; top: 50%; transform: translateY(-50%); font-size: 3rem; }
+    .lightbox .next { right: 30px; top: 50%; transform: translateY(-50%); font-size: 3rem; }
+    #toTop {
+      position: fixed; bottom: 25px; right: 25px;
+      background: #0077cc; color: #fff; border: none;
+      border-radius: 50%; width: 50px; height: 50px;
+      font-size: 1.5rem; cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      display: none; z-index: 1500;
+    }
+    #toTop:hover { transform: scale(1.1); }
+    footer {
+      text-align: center; padding: 30px;
+      background: rgba(255,255,255,0.9); margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="navbar">
+      <h2>Gallery</h2>
+      <button class="menu-toggle">&#9776;</button>
+      <div class="menu" id="menu">
+        <a href="home.html">Home</a>
+        <a href="#top">Top</a>
+        <a href="#bottom">Bottom</a>
+      </div>
+    </nav>
+
+    <h1 id="top">✨ My Image & Video Gallery ✨</h1>
+
+    <div class="gallery" id="gallery">
+      <div class="gallery-card"><img src="530850781_641164885255348_239699815423075862_n.jpg" alt="Sample 1"></div>
+      <div class="gallery-card"><img src="de68c8c1-320a-4b17-98fa-dae90c0e0610.jfif" alt="Sample 2"></div>
+      <div class="gallery-card"><img src="b2352bbe-8889-432b-9eb8-99fcb0869288.jfif" alt="Sample 3"></div> 
+      <div class="gallery-card"><img src="cd32e0e2-3ee5-4ef8-92f0-7956ba9017a8.jfif" alt="Sample 4"></div>
+      <div class="gallery-card"><img src="530234582_627644726676883_4767350259084555679_n.jpg" alt="Sample 5"></div>  
+      <div class="gallery-card"><img src="a3e6b037-ab14-496d-ad40-647859f9ad89.jfif" alt="Sample 6"></div>
+      <div class="gallery-card"><img src="532431260_1104103781118715_5528882020066312506_n.jpg" alt="Sample 7"></div>
+      <div class="gallery-card"><img src="531999742_760473573140363_1758385201899354952_n.jpg" alt="Sample 8"></div>
+      <div class="gallery-card"><img src="530842532_1254074896019836_664533201298024804_n.jpg" alt="Sample 9"></div>
+      <div class="gallery-card"><img src="31f0c9af-5698-4868-93ae-8f3c6ce0e39e.jfif" alt="Sample 10"></div>
+      <div class="gallery-card"><img src="531535840_835050842539889_8530811770338776992_n.jpg" alt="Sample 11"></div>
+      <div class="gallery-card"><img src="532548303_942049794762694_8736756813891201449_n.jpg" alt="Sample 12"></div>
+      <div class="gallery-card"><img src="530946639_1651777585469709_8206929038620955630_n.jpg" alt="Sample 13"></div>
+      <div class="gallery-card"><img src="509832932_686094660916190_2213207313602635580_n.jpg" alt="Sample 14"></div>
+      <div class="gallery-card"><img src="580c119c-2957-4a01-b958-83977d4e84ce.jfif" alt="Sample 15"></div>
+      <div class="gallery-card"><img src="3608b6c6-f94e-4359-ad93-6c436088d1ec.jfif" alt="Sample 16"></div>
+      <div class="gallery-card"><img src="7b945959-0e0f-41bc-819f-2b77982d2fb0.jfif" alt="Sample 17"></div>
+      <div class="gallery-card"><img src="532442383_788506050520630_4032869707684644636_n.jpg" alt="Sample 18"></div>
+      <div class="gallery-card"><img src="530157550_642611808876829_7871414330081586723_n.jpg" alt="Sample 19"></div>
+      <div class="gallery-card"><img src="533131741_1278903426975698_6879182284087777624_n.jpg" alt="Sample 20"></div>
+      <div class="gallery-card"><img src="0c11f26e-bee7-4e3f-a36c-3aed268aa153.jfif" alt="Sample 21"></div>
+      <div class="gallery-card"><img src="7e602a95-346d-4116-94fb-03947a6b05e3.jfif" alt="Sample 22"></div>
+      <div class="gallery-card"><img src="76fb312f-1075-4fdd-861c-37c4fbfaf941.jfif" alt="Sample 23"></div>
+      <div class="gallery-card"><img src="529864739_1405495810544568_1062973624504027059_n.jpg" alt="Sample 24"></div>
+      <div class="gallery-card"><img src="533266744_9841586725941594_6885479559093528507_n.jpg" alt="Sample 24"></div>
+      <div class="gallery-card"><img src="534450464_744267441709131_1715573700239167320_n.jpg" alt="Sample 24"></div>
+      <div class="gallery-card"><img src="530670113_1455933628776620_5690784941687716660_n.jpg" alt="Sample 24"></div>
+      <div class="gallery-card"><video src="532223364_788873506853285_319681078593447782_n.mp4" muted></video></div>
+      <div class="gallery-card"><video src="530385887_24084662407892919_180588455857307591_n.mp4" muted></video></div>
+      <div class="gallery-card"><video src="530394051_24226190800375823_3462266079996235953_n.mp4" muted></video></div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+      <button class="close">&times;</button>
+      <button class="prev">&#10094;</button>
+      <div id="lightbox-content"></div>
+      <button class="next">&#10095;</button>
+    </div>
+
+    <button id="toTop">&#8679;</button>
+    <footer id="bottom">© 2025 My Gallery</footer>
+  </div>
+
+<script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const menu = document.getElementById("menu");
+  menuToggle.addEventListener("click", () => menu.classList.toggle("show"));
+  menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => menu.classList.remove("show")));
+
+  const items = [...document.querySelectorAll(".gallery-card img, .gallery-card video")];
+  const lightbox = document.getElementById("lightbox");
+  const content = document.getElementById("lightbox-content");
+  const closeBtn = lightbox.querySelector(".close");
+  const prevBtn = lightbox.querySelector(".prev");
+  const nextBtn = lightbox.querySelector(".next");
+  let currentIndex = 0;
+
+  function openLightbox(i) {
+    currentIndex = i;
+    const el = items[i].cloneNode(true);
+    if (el.tagName === "VIDEO") { el.controls = true; el.autoplay = true; }
+    content.innerHTML = ""; content.appendChild(el);
+    lightbox.style.display = "flex"; document.body.style.overflow = "hidden";
+  }
+  function closeLightbox() {
+    lightbox.style.display = "none"; content.innerHTML = ""; document.body.style.overflow = "";
+  }
+  items.forEach((item,i) => item.addEventListener("click",()=>openLightbox(i)));
+  closeBtn.addEventListener("click", closeLightbox);
+  prevBtn.addEventListener("click",()=>openLightbox((currentIndex-1+items.length)%items.length));
+  nextBtn.addEventListener("click",()=>openLightbox((currentIndex+1)%items.length));
+  lightbox.addEventListener("click",e=>{if(e.target===lightbox) closeLightbox();});
+  document.addEventListener("keydown",e=>{
+    if(lightbox.style.display==="flex"){
+      if(e.key==="ArrowLeft") prevBtn.click();
+      if(e.key==="ArrowRight") nextBtn.click();
+      if(e.key==="Escape") closeBtn.click();
+    }
+  });
+
+  const toTop = document.getElementById("toTop");
+  window.addEventListener("scroll",()=>{toTop.style.display=window.scrollY>300?"block":"none";});
+  toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>

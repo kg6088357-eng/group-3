@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profile Directory</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('https://lifestyle.inquirer.net/files/2025/04/GjW5CQwWUAEHbF_-e1746009494386.jpeg?auto=format&fit=crop&w=1400&q=80') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header {
+      background-color: rgba(0, 122, 204, 0.9);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    header a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* 🔍 Search Bar */
+    #search {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .person {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .person:hover {
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    /* 🎨 Modernized Buttons */
+    .person button {
+      width: 100%;
+      background: linear-gradient(135deg, #007acc, #005f99);
+      color: white;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: left;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px 8px 0 0;
+      transition: background 0.3s ease;
+    }
+
+    .person button:hover {
+      background: linear-gradient(135deg, #0099ff, #007acc);
+    }
+
+    .info {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, padding 0.3s ease, opacity 0.5s ease;
+      background-color: #ffffff;
+      border-top: 1px solid #ccc;
+      padding: 0 20px;
+    }
+
+    .info.open {
+      padding: 20px;
+      max-height: 1000px; /* enough space for content */
+      opacity: 1;
+    }
+
+    .info img {
+      float: right;
+      margin-left: 20px;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #007acc;
+    }
+
+    .info p {
+      margin: 10px 0;
+      line-height: 1.5;
+    }
+
+    .info strong {
+      display: inline-block;
+      width: 220px;
+    }
+
+    @media (max-width: 600px) {
+      .info img {
+        float: none;
+        display: block;
+        margin: 0 auto 20px;
+      }
+
+      .info strong {
+        display: block;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>GROUP 3: Profile Directory</h1>
+    <p>Click a name to view their full profile</p>
+    <a href="home.html">🏠 Home</a>
+  </header>
+
+  <div class="container">
+    <!-- 🔍 Search Bar -->
+    <input type="text" id="search" placeholder="🔍 Search classmate...">
+
+<!-- 👤 Person 1 -->
+<div class="person">
+  <button onclick="toggleInfo('person1')">👤 Garcia, Kenneth</button>
+  <div class="info" id="person1">
+    <img src="580c119c-2957-4a01-b958-83977d4e84ce.jfif" alt="Profile photo of Kenneth Garcia" />
+    <p><strong>Name:</strong> Garcia, Kenneth</p>
+    <p><strong>Age:</strong> 15</p>
+    <p><strong>Birthday:</strong> February 6, 2010</p>
+    <p><strong>Instagram:</strong> @k4nn.37h</p>
+    <p><strong>Favourite color:</strong> Black</p>
+    <p><strong>Favourite movie:</strong> The Notebook</p>
+    <p><strong>Favourite book:</strong> ORV</p>
+    <p><strong>Favourite subject & why:</strong> All subjects — gusto ko eh</p>
+    <p><strong>Favourite quote:</strong> "Philippians 2:3 (NIV), humility and prioritizing others."</p>
+    <p><strong>Comfort food & why:</strong> Pancit canton — dahil gusto ko</p>
+    <p><strong>Favourite teacher (junior high):</strong> None at the moment</p>
+    <p><strong>Favourite number:</strong> 9, 12</p>
+    <p><strong>Favourite animal:</strong> Cat</p>
+    <p><strong>Favourite classmate this year:</strong> Hannah, Lian, Marone, Kean, Reyben, Von, Hanny, Andrea, Mauie, Cheska, Daddy Niadas</p>
+    <p><strong>Dream travel country:</strong> Japan</p>
+    <p><strong>3 interests:</strong> Coding, my gf, gaming</p>
+    <p><strong>Fun facts:</strong> I can solve a Rubik’s cube, I like playing games</p>
+  </div>
+</div>
+
+ <!-- 👤 Person 2 -->
+    <div class="person">
+      <button onclick="toggleInfo('person2')">👤 Policarpio, Marone</button>
+      <div class="info" id="person2">
+        <img src="de68c8c1-320a-4b17-98fa-dae90c0e0610.jfif" alt="Profile photo of Marone Policarpio" />
+        <p><strong>Name:</strong> Marone Reoko M. Policarpio</p>
+        <p><strong>Age:</strong> 15</p>
+        <p><strong>Birthday:</strong> May 18, 2010</p>
+        <p><strong>Instagram:</strong> @mrnex_u_</p>
+        <p><strong>Favourite color:</strong> Blue</p>
+        <p><strong>Favourite movie:</strong> Demon Slayer: Infinity Castle</p>
+        <p><strong>Favourite book:</strong> Novels</p>
+        <p><strong>Favourite subject & why:</strong> N/A</p>
+        <p><strong>Favourite quote:</strong> "Even the greatest were once beginners."</p>
+        <p><strong>Comfort food & why:</strong> Fries, shawarma, pizza — good for movie nights</p>
+        <p><strong>Favourite teacher (junior high):</strong> N/A</p>
+        <p><strong>Favourite number:</strong> 14</p>
+        <p><strong>Favourite animal:</strong> Sloth</p>
+        <p><strong>Favourite classmate this year:</strong> I cannot</p>
+        <p><strong>Dream travel country:</strong> Japan</p>
+        <p><strong>3 interests:</strong> Playing online games, sleeping, watching series</p>
+        <p><strong>Fun facts:</strong> I can draw anything I see but not from imagination</p>
+      </div>
+    </div>
+
+    <!-- 👤 Person 3 -->
+    <div class="person">
+      <button onclick="toggleInfo('person3')">👤 Jimenez, Lian</button>
+      <div class="info" id="person3">
+        <img src="lian.jfif" alt="Profile photo of Lian Jimenez" />
+        <p><strong>Name:</strong> Lian Jane D.M. Jimenez</p>
+        <p><strong>Age:</strong> 15</p>
+        <p><strong>Birthday:</strong> July 28, 2010</p>
+        <p><strong>Instagram:</strong> @jmnz_lin</p>
+        <p><strong>Favourite color:</strong> Purple</p>
+        <p><strong>Favourite movie:</strong> Maleficent</p>
+        <p><strong>Favourite book:</strong> N/A</p>
+        <p><strong>Favourite subject & why:</strong> A.P. — because I love history</p>
+        <p><strong>Favourite quote:</strong> "When the time is right, I, the Lord, will make it happen."</p>
+        <p><strong>Comfort food & why:</strong> Shawarma — kasi gusto ko lang</p>
+        <p><strong>Favourite teacher (junior high):</strong> Ma’am Abadiez, Ma’am Camille, Ma’am Antiporda, Sir Era, Sir Dacillo</p>
+        <p><strong>Favourite number:</strong> 28</p>
+        <p><strong>Favourite animal:</strong> Dog</p>
+        <p><strong>Favourite classmate this year:</strong> Ohanna, Hailey, Kenneth, Reyben, Carl Von</p>
+        <p><strong>Dream travel country:</strong> Canada</p>
+        <p><strong>3 interests:</strong> Singing, dancing, volleyball</p>
+        <p><strong>Fun facts:</strong> Mabait ako — pag tulog lang 😴</p>
+      </div>
+    </div>
+
+    <!-- 👤 Person 4 -->
+    <div class="person">
+      <button onclick="toggleInfo('person4')">👤 Cruz, Vinz</button>
+      <div class="info" id="person4">
+        <img src="vinzb.jfif" alt="Profile photo of Vinz Cruz" />
+        <p><strong>Name:</strong> Vinz Eruel L. Cruz</p>
+        <p><strong>Age:</strong> 15</p>
+        <p><strong>Birthday:</strong> March 2, 2010</p>
+        <p><strong>Instagram:</strong> @Venxi0_</p>
+        <p><strong>Favourite color:</strong> Yellow</p>
+        <p><strong>Favourite movie:</strong> Isa Pa with Feelings</p>
+        <p><strong>Favourite book:</strong> 48 Laws of Power</p>
+        <p><strong>Favourite subject & why:</strong> Mathematics — I love solving problems</p>
+        <p><strong>Comfort food & why:</strong> Ice cream — reminds me of childhood</p>
+        <p><strong>Favourite teacher (junior high):</strong> Ms. Aldea, Ma'am Andola</p>
+        <p><strong>Favourite number:</strong> 2, 14</p>
+        <p><strong>Favourite animal:</strong> Cat</p>
+        <p><strong>Favourite classmate this year:</strong> Ismael Andal</p>
+        <p><strong>Dream travel country:</strong> South Korea, Switzerland, Japan</p>
+        <p><strong>3 interests:</strong> Volleyball, studying, and Watching Filipino Movies</p>
+      </div>
+    </div>
+
+    <!-- 👤 Person 5 -->
+    <div class="person">
+      <button onclick="toggleInfo('person5')">👤 Gata, Jerome</button>
+      <div class="info" id="person5">
+        <img src="gata.jfif" alt="Profile photo of Jerome Gata" />
+        <p><strong>Name:</strong> Jerome C. Gata</p>
+        <p><strong>Age:</strong> 18</p>
+        <p><strong>Birthday:</strong> July 9, 2007</p>
+        <p><strong>Instagram:</strong> None</p>
+        <p><strong>Favourite color:</strong> Black</p>
+        <p><strong>Favourite movie:</strong> Nezha</p>
+        <p><strong>Favourite book:</strong> N/A</p>
+        <p><strong>Favourite subject & why:</strong> A.P. — I want to learn more about history</p>
+        <p><strong>Favourite quote:</strong> "Far away, but still far away"</p>
+        <p><strong>Comfort food & why:</strong> Bicol Express — perfect dish for me</p>
+        <p><strong>Favourite teacher (junior high):</strong> N/A</p>
+        <p><strong>Favourite number:</strong> 10</p>
+        <p><strong>Favourite animal:</strong> Dog</p>
+        <p><strong>Favourite classmate this year:</strong> Adrian Elmido</p>
+        <p><strong>Dream travel country:</strong> France</p>
+        <p><strong>3 interests:</strong> Biking, traveling, exploring</p>
+        <p><strong>Fun facts:</strong> I have a silver tooth</p>
+      </div>
+    </div>
+
+    <!-- 👤 Person 6 -->
+    <div class="person">
+      <button onclick="toggleInfo('person6')">👤 Sityar, Lenard</button>
+      <div class="info" id="person6">
+        <img src="sity.jpg" alt="Profile photo of Lenard Sityar" />
+        <p><strong>Name:</strong> Lenard J. Sityar</p>
+        <p><strong>Age:</strong> 14</p>
+        <p><strong>Birthday:</strong> October 15, 2010</p>
+        <p><strong>Instagram:</strong> @K3N</p>
+        <p><strong>Favourite color:</strong> Black</p>
+        <p><strong>Favourite movie:</strong> The Call</p>
+        <p><strong>Favourite book:</strong> To Kill a Mockingbird</p>
+        <p><strong>Favourite subject & why:</strong> English — easy to understand</p>
+        <p><strong>Favourite quote:</strong> "It is what it is"</p>
+        <p><strong>Comfort food & why:</strong> Ice cream — brainfreeze gives me a mood boost</p>
+        <p><strong>Favourite teacher (junior high):</strong> Ma'am Maridel Cabaldo</p>
+        <p><strong>Favourite number:</strong> 8</p>
+        <p><strong>Favourite animal:</strong> Cat</p>
+        <p><strong>Favourite classmate this year:</strong> Kert</p>
+        <p><strong>Dream travel country:</strong> Japan</p>
+        <p><strong>3 interests:</strong> Playing games, sleeping, more games</p>
+        <p><strong>Fun facts:</strong> I love cute things</p>
+      </div>
+    </div>
+
+    <!-- 👤 Person 7 -->
+    <div class="person">
+      <button onclick="toggleInfo('person7')">👤 Elmido, Adrian</button>
+      <div class="info" id="person7">
+        <img src="elmido.jfif" alt="Profile photo of Adrian Elmido" />
+        <p><strong>Name:</strong> Adrian Elmido</p>
+        <p><strong>Age:</strong> 16</p>
+        <p><strong>Birthday:</strong> February 9, 2009</p>
+        <p><strong>Instagram:</strong> None</p>
+        <p><strong>Favourite color:</strong> Blue</p>
+        <p><strong>Favourite movie:</strong> The Maze Runner</p>
+        <p><strong>Favourite book:</strong> Harry Potter</p>
+        <p><strong>Favourite subject & why:</strong> English — I want to be fluent</p>
+        <p><strong>Favourite quote:</strong> "Losing is part of success"</p>
+        <p><strong>Comfort food & why:</strong> Bicol Express — I love pork</p>
+        <p><strong>Favourite teacher (junior high):</strong> All</p>
+        <p><strong>Favourite number:</strong> 9</p>
+        <p><strong>Favourite animal:</strong> Cat</p>
+        <p><strong>Favourite classmate this year:</strong> Jerome Gata</p>
+        <p><strong>Dream travel country:</strong> Spain</p>
+        <p><strong>3 interests:</strong> Reading, running, basketball</p>
+        <p><strong>Fun facts:</strong> I’m short</p>
+      </div>
+    </div>
+
+    <!-- 👤 Person 8 -->
+    <div class="person">
+      <button onclick="toggleInfo('person8')">👤 Limasing, Carl Von Jeshiah</button>
+      <div class="info" id="person8">
+        <img src="von.jfif" alt="Profile photo of Carl Von Jeshiah Limasing" />
+        <p><strong>Name:</strong> Carl Von Jeshiah DG Limasing</p>
+        <p><strong>Age:</strong> 15</p>
+        <p><strong>Birthday:</strong> March 6, 2010</p>
+        <p><strong>Instagram:</strong> @_totallynot.von</p>
+        <p><strong>Favourite color:</strong> Sky Blue, White</p>
+        <p><strong>Favourite movie:</strong> The Croods</p>
+        <p><strong>Favourite subject & why:</strong> MAPEH — I love fun activities</p>
+        <p><strong>Favourite quote:</strong> "Live simply, dream big, be grateful, give love, laugh lots."</p>
+        <p><strong>Comfort food & why:</strong> Burger — makes me happy anytime</p>
+        <p><strong>Favourite teacher (junior high):</strong> N/A</p>
+        <p><strong>Favourite number:</strong> 6</p>
+        <p><strong>Favourite animal:</strong> Dog</p>
+        <p><strong>Favourite classmate this year:</strong> Kenneth, Lian, Cheska</p>
+        <p><strong>Dream travel country:</strong> Japan, Switzerland</p>
+        <p><strong>3 interests:</strong> Drawing, gaming, basketball</p>
+        <p><strong>Fun facts:</strong> I like collecting shoes</p>
+      </div>
+    </div>
+
+    <!-- 👤 Person 9 -->
+    <div class="person">
+      <button onclick="toggleInfo('person9')">👤 Albaran, Cheska</button>
+      <div class="info" id="person9">
+        <img src="chesk.jfif" alt="Profile photo of Cheska Albaran" />
+        <p><strong>Name:</strong> Cheska Albaran</p>
+        <p><strong>Age:</strong> 15</p>
+        <p><strong>Birthday:</strong> June 15, 2010</p>
+        <p><strong>Instagram:</strong> @hell_o.cheska</p>
+        <p><strong>Favourite color:</strong> Yellow & Orange</p>
+        <p><strong>Favourite movie:</strong> Tangled, Seven Sundays, Hello Love Goodbye, Train to Busan, 20th Century</p>
+        <p><strong>Favourite book:</strong> Noli Me Tangere</p>
+        <p><strong>Favourite subject & why:</strong> Filipino, AP, ESP — easy to understand and meaningful</p>
+        <p><strong>Favourite quote:</strong> “Nothing is permanent, but change”</p>
+        <p><strong>Comfort food & why:</strong> Fudgee Barr — childhood favorite</p>
+        <p><strong>Favourite teacher (junior high):</strong> Mrs. De Borja, Ms. Sarondo, Mrs. Antiporda, Mr. Midea, Mrs. Dare, Mrs. Aliño, Mr. Dacillo, Mrs. Dulla, Mr. Ramos, Mrs. Andola</p>
+        <p><strong>Favourite number:</strong> 8</p>
+        <p><strong>Favourite classmate this year:</strong> Axela, Genilyn, Van, Kenneth, Karl Hugo</p>
+        <p><strong>Dream travel country:</strong> South Korea, France, Canada, Switzerland</p>
+        <p><strong>3 interests:</strong> Music, dancing, drawing</p>
+        <p><strong>Fun facts:</strong> Loves music daily, talks to herself, snacks while studying, studies lying down</p>
+      </div>
+    </div>
+
+    <!-- 👤 Person 10 -->
+    <div class="person">
+      <button onclick="toggleInfo('person10')">👤 Hecto, Marcky</button>
+      <div class="info" id="person10">
+        <img src="hecto.jfif" alt="Profile photo of Marcky Hecto" />
+        <p><strong>Name:</strong> Marcky Hecto</p>
+        <p><strong>Age:</strong> 15</p>
+        <p><strong>Birthday:</strong> November 16, 2009</p>
+        <p><strong>Instagram:</strong> None</p>
+        <p><strong>Favourite color:</strong> Black, Red</p>
+        <p><strong>Favourite movie:</strong> Sonic the Movie</p>
+        <p><strong>Favourite book:</strong> None</p>
+        <p><strong>Favourite subject & why:</strong> Math — I’m more active in it</p>
+        <p><strong>Comfort food & why:</strong> Fishball — easy snack while busy</p>
+        <p><strong>Favourite teacher (junior high):</strong> Sir Midea</p>
+        <p><strong>Favourite number:</strong> 69</p>
+        <p><strong>Favourite animal:</strong> Leopard</p>
+        <p><strong>Favourite classmate this year:</strong> Lastrilla</p>
+        <p><strong>Dream travel country:</strong> South Korea</p>
+        <p><strong>3 interests:</strong> Playing games, eating, watching movies & anime</p>
+        <p><strong>Fun facts:</strong> Always sleeping in class 😴</p>
+      </div>
+    </div>
+
+ <!-- 👤 Person 11 -->
+    <div class="person">
+      <button onclick="toggleInfo('person11')">👤 Montano, Mica</button>
+      <div class="info" id="person11">
+        <img src="3b75031f-e8e8-46f1-92ed-366267eea8d1.jfif" alt="Profile photo of Marcky Hecto" />
+        <p><strong>Name:</strong> Mica Montano</p>
+        <p><strong>Age:</strong> 15</p>
+        <p><strong>Birthday:</strong> July 15, 2010</p>
+        <p><strong>Instagram:</strong> @Taiko_Tomoe</p>
+        <p><strong>Favourite color:</strong> All dark color, except yellow</p>
+        <p><strong>Favourite movie:</strong>  Luca</p>
+        <p><strong>Favourite book:</strong> English</p>
+        <p><strong>Favourite subject & why:</strong> English, Because I love how to teach all teachers in English</p>
+        <p><strong>Favourite quote/motto:</strong> "Try your best If can't make it, Atleast you try"</p>
+        <p><strong>Comfort food & why:</strong> Cookies</p>
+        <p><strong>Favourite teacher (junior high):</strong> Ronnie Venadas</p>
+        <p><strong>Favourite number:</strong> 7</p>
+        <p><strong>Favourite animal:</strong> Dinosaur</p>
+        <p><strong>Favourite classmate this year:</strong> Princess Hannah Bilino, Jenelle Gonzale</p>
+        <p><strong>Dream travel country:</strong> Japan</p>
+        <p><strong>3 interests:</strong> Anime, Sports, Sleeping</p>
+        <p><strong>Fun facts:</strong> Tripping Over 😴</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleInfo(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle("open");
+    }
+  </script>
+
+</body>
+</html>
+
+
+  </div>
+
+  <script>
+    function toggleInfo(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle("open");
+    }
+
+    // 🔍 Search functionality
+    document.getElementById("search").addEventListener("keyup", function() {
+      let filter = this.value.toLowerCase();
+      let persons = document.querySelectorAll(".person");
+
+      persons.forEach(person => {
+        let name = person.querySelector("button").textContent.toLowerCase();
+        person.style.display = name.includes(filter) ? "" : "none";
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
+

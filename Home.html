@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GROUP 3: BENECUTIES</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+      background: url("7238d027-83b8-48d6-99c4-202662d2a3e1.jfif") center/cover fixed;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    /* Prevent background scroll when menu is open */
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    header {
+      background: #ffe4c4;
+      color: #0E0E68;
+      padding: 1rem 0;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      z-index: 900;
+      position: relative;
+    }
+
+    nav {
+      background: #ffe4c4;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    /* Full-screen blur overlay */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1200;
+      transition: opacity 0.3s ease;
+    }
+    .menu-overlay.active {
+      display: block;
+    }
+
+    /* Hamburger icon */
+    .menu-toggle {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      z-index: 1400;
+      position: relative;
+    }
+    .menu-toggle span {
+      height: 3px;
+      width: 26px;
+      background-color: #333;
+      margin: 4px 0;
+      border-radius: 2px;
+      transition: all 0.4s ease;
+    }
+    /* Hamburger → X */
+    .menu-toggle.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Dropdown panel */
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      min-width: 220px;
+      background: rgba(255, 228, 196, 0.95);
+      border-radius: 12px;
+      text-align: center;
+      padding: 10px 0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      animation: slideDown 0.25s ease forwards;
+      z-index: 1300;
+    }
+    .nav-links a {
+      color: #0E0E68;
+      font-weight: 600;
+      padding: 12px 16px;
+      text-decoration: none;
+      transition: 0.2s ease;
+      border-radius: 8px;
+      display: block;
+      margin: 4px 8px;
+    }
+    .nav-links a:hover {
+      background-color: #0E0E68;
+      color: white;
+    }
+    .nav-links.active {
+      display: flex;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: url('https://images.surferseo.art/046af0ab-6e03-4ccf-916e-7f1c376627b2.jpg/1200x400') center/cover no-repeat;
+      color: white;
+      padding: 120px 20px;
+      text-align: center;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+    .hero p {
+      position: relative;
+      z-index: 1;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      color: #f8f8f8;
+      font-style: italic;
+    }
+
+    /* Content Box */
+    .content {
+      padding: 2.5rem 2rem;
+      max-width: 900px;
+      margin: 2rem auto 0;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .content h2 {
+      margin-top: 0;
+      color: #0E0E68;
+    }
+
+    footer {
+      background: #0E0E68;
+      color: #ffe4c4;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    @keyframes slideDown {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Larger screen tweaks */
+    @media (min-width: 769px) {
+      .nav-links {
+        top: 80px;
+        right: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>WELCOME TO GROUP 3 WEBSITE</header>
+
+  <!-- Navigation -->
+  <nav role="navigation" aria-label="Main Navigation">
+    <div class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#members">Members</a>
+      <a href="PROFILE.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>BENECUTIES</h1>
+    <p>"Kindness in action, compassion in our hearts"</p>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="content">
+    <h2>About Group 3</h2>
+    <p>
+      Group 3, also known as <strong>BENECUTIES</strong>, is a team united by shared goals, determination, and passion.
+      We believe in kindness, collaboration, and pushing each other to achieve our dreams.
+    </p>
+  </section>
+
+  <!-- Members Section -->
+  <section id="members" class="content">
+    <h2>Group Members</h2>
+    <p>
+      <strong>
+        <u>Leader:</u> Kenneth Garcia <br>
+        <u>Members:</u> Lian Jimenez, Marone Policarpio, Cheska Albaran, Vinz Cruz, Jerome Gata, Marcky Hecto,
+        Lenard Sityar, Adrian Elmido, and Carl Von Limasing.
+      </strong>
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 GROUP 3 — All Rights Reserved.</p>
+  </footer>
+
+  <!-- Toggle Script -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks   = document.getElementById('navLinks');
+    const overlay    = document.getElementById('menuOverlay');
+
+    function openMenu() {
+      navLinks.classList.add('active');
+      overlay.classList.add('active');
+      menuToggle.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('no-scroll');
+    }
+    function closeMenu() {
+      navLinks.classList.remove('active');
+      overlay.classList.remove('active');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('no-scroll');
+    }
+    function toggleMenu() {
+      navLinks.classList.contains('active') ? closeMenu() : openMenu();
+    }
+
+    // Event Listeners
+    menuToggle.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+    overlay.addEventListener('click', closeMenu);
+    navLinks.addEventListener('click', (e) => {
+      if (e.target.tagName.toLowerCase() === 'a') closeMenu();
+      e.stopPropagation();
+    });
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('active') &&
+          !navLinks.contains(e.target) &&
+          !menuToggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+  </script>
+
+</body>
+</html>
